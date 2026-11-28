@@ -1,70 +1,74 @@
-# Getting Started with Create React App
+# Tic-Tac-Toe em React
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Descrição
 
-## Available Scripts
+Jogo da velha (Tic-Tac-Toe) desenvolvido em React, a partir do tutorial estudado na disciplina de Coding. O objetivo do projeto é revisar os conceitos trabalhados em aula: análise e organização de código React, versionamento com Git e GitHub, documentação e processo de submissão.
 
-In the project directory, you can run:
+O jogo permite alternar entre os jogadores X e O, impede jogadas em casas já ocupadas, identifica o vencedor, identifica o empate e permite reiniciar a partida.
 
-### `npm start`
+## Tecnologias
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- React (componentes de classe)
+- JavaScript
+- Create React App
+- npm
+- Git e GitHub
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Como executar
 
-### `npm test`
+Requisitos: Node.js instalado (o npm vem junto com ele) e Git.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+git clone https://github.com/luferc1/coding-tictac-toe.git
+cd coding-tictac-toe
+npm install
+npm start
+```
 
-### `npm run build`
+O jogo abre no navegador em http://localhost:3000.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+A pasta `node_modules` não é enviada ao GitHub (está no `.gitignore`). Ela é criada pelo `npm install` a partir do `package.json`.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Como jogar
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. O jogador X começa. A cada clique em uma casa vazia, a marca do jogador da vez aparece nela e a vez passa para o outro.
+2. Uma casa já ocupada não pode ser alterada.
+3. Vence quem completar uma linha, coluna ou diagonal com três marcas iguais. Depois da vitória, o jogo não aceita novas jogadas.
+4. Se as nove casas forem preenchidas e ninguém vencer, o jogo mostra a mensagem de empate.
+5. O botão "Novo Jogo" volta o tabuleiro ao estado inicial.
 
-### `npm run eject`
+## Equipe
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+| Integrante | Papel | Contribuições |
+|------------|-------|---------------|
+| Lucas Macedo | Desenvolvedor e Testador | Criação e organização do repositório, trabalho na estrutura do tabuleiro, implementação da identificação de empate (branch empate-tabuleiro), realização de testes e revisão da documentação. |
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Processo Git
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- A branch `main` guarda a versão estável do projeto. O primeiro commit nela trouxe o código base do tutorial.
+- Cada tarefa é feita em uma branch própria, com nome que diz a tarefa (exemplo: `empate-tabuleiro`).
+- Os commits são pequenos e têm mensagem que explica a alteração.
+- As alterações são integradas à main por meio de Pull Requests, após a revisão.
 
-## Learn More
+## Uso de Inteligência Artificial
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+A ferramenta Claude foi utilizada como apoio durante a realização da atividade, auxiliando no esclarecimento de dúvidas, na compreensão de conceitos relacionados ao React, Git e GitHub e na orientação sobre os procedimentos de versionamento e organização do projeto.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Também foi utilizada como auxílio na elaboração e organização deste README, seguindo o modelo e as orientações fornecidas pelo professor.
 
-### Code Splitting
+A ferramenta foi utilizada como suporte ao aprendizado, sem fornecer códigos prontos para a implementação das funcionalidades do projeto.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Testes
 
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+| Teste | Resultado | Observações |
+|-------|-----------|-------------|
+| T01 - Abrir o jogo | Passou | O jogo abriu no navegador com `npm start`, com o tabuleiro e o status do jogo. |
+| T02 - Realizar uma jogada | Passou | A marca do jogador apareceu na casa clicada. |
+| T03 - Jogadas alternadas | Passou | Os jogadores alternaram entre X e O, e o status mostrou o próximo jogador. |
+| T04 - Selecionar posição ocupada | Passou | A casa ocupada não foi sobrescrita e a vez do jogador não mudou. |
+| T05 - Formar sequência vencedora | Passou | O X completou uma linha na nona jogada e o jogo mostrou "Vencedor: X". |
+| T06 - Continuar após vitória | Passou | Depois da vitória, o jogo não aceitou novas jogadas. |
+| T07 - Reiniciar o jogo | Passou | O botão "Novo Jogo" devolveu o tabuleiro ao estado inicial. |
+| T08 - Verificar empate | Passou | Partida sem vencedor (jogadas nas casas 0, 1, 2, 4, 3, 5, 7, 6, 8): apareceu a mensagem de empate. Partida em que o X completa uma linha na nona jogada: apareceu "Vencedor: X", e não o empate. |
+| T09 - Atualizar a página | Passou | O jogo abriu sem erros depois de atualizar. A partida não é mantida. |

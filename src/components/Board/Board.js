@@ -44,7 +44,7 @@ class Board extends React.Component {
             );
 
     }
-
+    
     calculateWinner(squares) {
         const lines = [
             [0, 1, 2],
@@ -66,6 +66,15 @@ class Board extends React.Component {
         return null;
     }
 
+    calculateIsFull(squares) {
+        for (let i = 0; i < squares.length; i++) {
+            if (squares[i] === null) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     resetGame = () => {
         this.setState({
             squares: Array(9).fill(null),
@@ -76,10 +85,16 @@ class Board extends React.Component {
 
     render() {
         const winner = this.calculateWinner(this.state.squares);
+        const draw = this.calculateIsFull(this.state.squares);
         let status;
         if (winner) {
             status = 'Vencedor: ' + winner;
-        } else {
+        }
+
+        else if (draw) {
+            status = 'Jogo Empatado';
+        }
+         else {
             status = 'Próximo jogador: ' + (this.state.xIsNext ? 'X' : 'O');
         }
         return (
