@@ -102,6 +102,14 @@ class Board extends React.Component {
                 <div className="status">
                     {status}
                 </div>
+                {winner && (
+    <div className="winner-animation">
+        <img
+            src="https://media.giphy.com/media/g9582DNuQppxC/giphy.gif"
+            alt="Vitória!"
+        />
+    </div>
+)}
                 <div className="board-row">
                     {this.renderSquare(0)}
                     {this.renderSquare(1)}
