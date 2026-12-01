@@ -25,3 +25,14 @@
     font-weight: bold;
     margin-bottom: 10px;
 }
+.winner-animation {
+    display: flex;
+    justify-content: center;
+    margin: 15px 0;
+}
+
+.winner-animation img {
+    max-width: 250px;
+    width: 100%;
+    height: auto;
+}
